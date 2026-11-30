@@ -1028,7 +1028,7 @@ table.isi-surat tr.st-row-end td { padding-bottom: 2px; }
 .st-ttd-wrap { width: 100%; page-break-inside: avoid; break-inside: avoid; }
 .ttd-section { width: 280px; float: right; text-align: center; margin-top: 22px; font-size: 10pt; page-break-inside: avoid; break-inside: avoid; }
 .ttd-section p { margin: 2px 0; line-height: 1.15; }
-.ttd-nama { margin-top: 60px; }
+.ttd-nama { margin-top: 65px; }
 
 /* =======================================================
    4. LOGO KAN (SELALU DI PALING BAWAH CENTER HALAMAN TERAKHIR)
