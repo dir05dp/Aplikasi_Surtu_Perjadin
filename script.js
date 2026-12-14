@@ -359,7 +359,7 @@ function getThreeWordsUntuk(text) {
         .replace(/^\.\.\.\s*/, "")
         .trim();
     if (!cleaned || cleaned === "...") return "";
-    return cleaned.split(" ").slice(0, 3).join(" ");
+    return cleaned;
 }
 
 function getTrailingSuratNumber(surat) {
@@ -403,11 +403,8 @@ window.renderSavedList = async function() {
         container.innerHTML = '';
         dataArray.forEach((surat) => {
             const nomorDisplay = (surat.nomor || "").trim() || (surat.namaFile || "Surat Tanpa Nama").replace(/^ST\s*-\s*/i, "");
-            const perihalLengkap = String(surat.untuk1 || "")
-                .replace(/\s+/g, " ")
-                .replace(/^\.\.\.\s*/, "")
-                .trim();
-            const barisanAtas = (perihalLengkap && perihalLengkap !== "...")
+            const perihalLengkap = getThreeWordsUntuk(surat.untuk1 || surat.untuk || "");
+            const barisanAtas = perihalLengkap
                 ? `ST - ${nomorDisplay} - ${perihalLengkap}`
                 : `ST - ${nomorDisplay}`;
 
@@ -430,7 +427,7 @@ window.renderSavedList = async function() {
                 <div class="list-item">
                     <div class="list-item-info" style="padding-right: 10px;">
                         <div class="list-item-title" title="${escapeHtml(barisanAtas)}">☁️ ${escapeHtml(barisanAtas)}</div>
-                        <div class="list-item-sub" style="color:#1e293b; font-weight:600; margin-top:2px;">- ${namaPegawaiPertama} - ${periodeRingkas}</div>
+                        <div class="list-item-sub" style="color:#1e293b; font-weight:600; margin-top:2px;">- ${escapeHtml(namaPegawaiPertama)} - ${escapeHtml(periodeRingkas)}</div>
                     </div>
                     <div style="flex-shrink: 0;">
                         <button class="btn-small btn-load" onclick="loadData('${surat.idCloud}')">📂 Buka</button>
