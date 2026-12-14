@@ -813,7 +813,11 @@ h3 {
     border: 1px solid #e2e8f0;
     position: relative;
 }
-
+#historyModal .modal-content {
+    width: 92%;
+    max-width: 860px;
+    margin: 3% auto;
+}
 .close-btn {
     position: absolute;
     right: 20px;
