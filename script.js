@@ -254,7 +254,12 @@ window.handlePeriodeChange = function() {
         const tglSelesaiStr = isoToTanggalIndo(isoSelesai, true);
         const jmlHari = hitungHariInklusif(isoMulai, isoSelesai);
         const kataHari = angkaKeKataKecil(jmlHari);
-        hiddenUntuk2.value = `Periode Perjalanan Dinas ${tglMulaiStr} s/d ${tglSelesaiStr} ${jmlHari} (${kataHari}) hari.`;
+
+        if (jmlHari === 1) {
+            hiddenUntuk2.value = `Periode Perjalanan Dinas ${tglMulaiStr} ${jmlHari} (${kataHari}) hari.`;
+        } else {
+            hiddenUntuk2.value = `Periode Perjalanan Dinas ${tglMulaiStr} s/d ${tglSelesaiStr} ${jmlHari} (${kataHari}) hari.`;
+        }
     }
     window.updatePreview();
 };
