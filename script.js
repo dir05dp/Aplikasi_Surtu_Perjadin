@@ -413,9 +413,15 @@ window.renderSavedList = async function() {
                     ? surat.pegawai[0].nama
                     : "-";
 
-            const periodeRingkas = String(surat.untuk2 || "-")
-                .replace(/^Periode\s+Perjalanan\s+Dinas\s+/i, "")
-                .trim() || "-";
+            const extractedPeriode = extractDatesFromSuratTugas(surat);
+            let periodeRingkas;
+            if (extractedPeriode && extractedPeriode.isoMulai && extractedPeriode.isoMulai === extractedPeriode.isoSelesai) {
+                periodeRingkas = `${isoToTanggalIndo(extractedPeriode.isoMulai, true)} 1 (satu) hari.`;
+            } else {
+                periodeRingkas = String(surat.untuk2 || "-")
+                    .replace(/^Periode\s+Perjalanan\s+Dinas\s+/i, "")
+                    .trim() || "-";
+            }
 
             container.innerHTML += `
                 <div class="list-item">
