@@ -403,9 +403,12 @@ window.renderSavedList = async function() {
         container.innerHTML = '';
         dataArray.forEach((surat) => {
             const nomorDisplay = (surat.nomor || "").trim() || (surat.namaFile || "Surat Tanpa Nama").replace(/^ST\s*-\s*/i, "");
-            const tigaKataUntuk = getThreeWordsUntuk(surat.untuk1);
-            const barisanAtas = tigaKataUntuk
-                ? `ST - ${nomorDisplay} - ${tigaKataUntuk}`
+            const perihalLengkap = String(surat.untuk1 || "")
+                .replace(/\s+/g, " ")
+                .replace(/^\.\.\.\s*/, "")
+                .trim();
+            const barisanAtas = (perihalLengkap && perihalLengkap !== "...")
+                ? `ST - ${nomorDisplay} - ${perihalLengkap}`
                 : `ST - ${nomorDisplay}`;
 
             const namaPegawaiPertama =
@@ -426,7 +429,7 @@ window.renderSavedList = async function() {
             container.innerHTML += `
                 <div class="list-item">
                     <div class="list-item-info" style="padding-right: 10px;">
-                        <div class="list-item-title">☁️ ${barisanAtas}</div>
+                        <div class="list-item-title" title="${escapeHtml(barisanAtas)}">☁️ ${escapeHtml(barisanAtas)}</div>
                         <div class="list-item-sub" style="color:#1e293b; font-weight:600; margin-top:2px;">- ${namaPegawaiPertama} - ${periodeRingkas}</div>
                     </div>
                     <div style="flex-shrink: 0;">
